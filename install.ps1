@@ -50,9 +50,21 @@ try {
 Unblock-File $installer
 
 Write-Host 'Installing (this takes a few seconds)...'
-# /S is the NSIS silent switch: no wizard, no clicks.
+# /S is the NSIS silent switch: no wizard, no clicks. NSIS also skips its
+# usual "run the app now" step under /S, so a silent install finishes with
+# nothing running -- launching it is our job, not the installer's.
 $process = Start-Process $installer -ArgumentList '/S' -Wait -PassThru
 if ($process.ExitCode -ne 0) { throw "Installer exited with code $($process.ExitCode)." }
 
 Remove-Item $installer -ErrorAction SilentlyContinue
-Write-Host "ClearDesk $($release.tag_name) installed. Sign in when the window appears."
+
+$installedExe = Join-Path $env:LOCALAPPDATA 'Programs\cleardesk\cleardesk.exe'
+if (Test-Path $installedExe) {
+  # No --silent here on purpose: this is the one moment someone needs to see
+  # the window, to enroll or sign in. Every later launch (auto-update relaunch,
+  # login item, watchdog restart) passes --silent and stays in the tray.
+  Start-Process $installedExe
+  Write-Host "ClearDesk $($release.tag_name) installed and starting. Sign in in the window that appears."
+} else {
+  Write-Warning "Installed, but couldn't find $installedExe to start it. Launch ClearDesk from the Start menu."
+}
