@@ -18,7 +18,7 @@ profile runs it.
 To install a specific version instead of the newest:
 
 ```powershell
-$env:CLEARDESK_VERSION='v0.2.0'; irm https://raw.githubusercontent.com/Shubhamji038/ClearDesk-releases/main/install.ps1 | iex
+$env:CLEARDESK_VERSION='v0.1.0'; irm https://raw.githubusercontent.com/Shubhamji038/ClearDesk-releases/main/install.ps1 | iex
 ```
 
 You can also download `cleardesk-<version>-setup.exe` from
