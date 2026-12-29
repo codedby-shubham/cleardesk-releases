@@ -7,7 +7,7 @@ Installers and update manifests for the ClearDesk desktop agent.
 Open PowerShell and paste:
 
 ```powershell
-irm https://raw.githubusercontent.com/Shubhamji038/ClearDesk-releases/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/codedby-shubham/cleardesk-releases/main/install.ps1 | iex
 ```
 
 That downloads the newest installer, installs it silently and starts the agent,
@@ -18,7 +18,7 @@ profile runs it.
 To install a specific version instead of the newest:
 
 ```powershell
-$env:CLEARDESK_VERSION='v0.1.0'; irm https://raw.githubusercontent.com/Shubhamji038/ClearDesk-releases/main/install.ps1 | iex
+$env:CLEARDESK_VERSION='v0.1.0'; irm https://raw.githubusercontent.com/codedby-shubham/cleardesk-releases/main/install.ps1 | iex
 ```
 
 You can also download `cleardesk-<version>-setup.exe` from

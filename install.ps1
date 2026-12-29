@@ -5,7 +5,7 @@
 #
 # or, on a PC without a checkout, from the copy published in the releases repo:
 #
-#   irm https://raw.githubusercontent.com/Shubhamji038/ClearDesk-releases/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/codedby-shubham/cleardesk-releases/main/install.ps1 | iex
 #
 # Run it as the EMPLOYEE'S OWN USER. The agent installs per-user (into
 # %LOCALAPPDATA%\Programs), so it lands in whichever profile runs this — an
@@ -20,7 +20,7 @@
 # script behaves the same when piped into `iex`, which can't take arguments.
 
 $ErrorActionPreference = 'Stop'
-$repo = 'Shubhamji038/ClearDesk-releases'
+$repo = 'codedby-shubham/cleardesk-releases'
 
 $api = if ($env:CLEARDESK_VERSION) {
   "https://api.github.com/repos/$repo/releases/tags/$($env:CLEARDESK_VERSION)"
